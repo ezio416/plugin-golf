@@ -11,22 +11,18 @@
 [Setting category="Opponents" name="Hide"] bool Setting_hideOpponents = false;
 [Setting category="Opponents" name="Hide with game UI"] bool Setting_hideOpponentsOnInterface = false;
 uint16 O_DOSSARD = Reflection::GetType("CSceneVehicleVisState").GetMember("GroundDist").Offset - 12;
-bool g_break = false;
 string g_dossard;
 Dev::HookInfo@ g_hook;
-uint64 g_ptr;
 void Main() {
-    g_ptr = Dev::FindPattern("f3 0f 10 52 ?? 4c 8b da f3 0f 59 15 ?? ?? ?? ?? 4c 8b d1");
-    if (g_ptr == 0) throw("pattern not found");
-    trace("hooking " + Text::FormatPointer(g_ptr));
-    @g_hook = Dev::Hook(g_ptr, 0, "Hook");
+    auto ptr = Dev::FindPattern("f3 0f 10 52 ?? 4c 8b da f3 0f 59 15 ?? ?? ?? ?? 4c 8b d1");
+    if (ptr == 0) {
+        error("Failed to find pattern");
+        return;
+    }
+    @g_hook = Dev::Hook(ptr, 0, "Hook");
     auto App = cast<CTrackMania>(GetApp());
     while (true) {
         yield();
-        if (g_break) {
-            g_break = false;
-            break;
-        }
         try {
             g_dossard = (App.Network.IsMultiInternet
                 ? cast<CSmScriptPlayer>(cast<CSmPlayer>(
@@ -38,17 +34,7 @@ void Main() {
     }
 }
 void OnDestroyed() {
-    if (g_hook !is null) {
-        trace("unhooking " + Text::FormatPointer(g_ptr));
-        Dev::Unhook(g_hook);
-    }
-    g_break = true;
-}
-void OnDisabled() {
-    OnDestroyed();
-}
-void OnEnabled() {
-    startnew(Main);
+    if (g_hook !is null) Dev::Unhook(g_hook);
 }
 void Hook(uint64 rdx) {
     rdx += O_DOSSARD;
