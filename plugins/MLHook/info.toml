@@ -1,0 +1,10 @@
+[meta]
+name = "MLHook & Event Inspector"
+author = "XertroV"
+category = "MLHook"
+version = "0.5.5"
+
+[script]
+module = "MLHook"
+exports = [ "MLHook_Export.as" ]
+shared_exports = [ "MLHook_ExportShared.as" ]
