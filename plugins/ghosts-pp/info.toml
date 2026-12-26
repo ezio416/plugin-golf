@@ -1,0 +1,12 @@
+[meta]
+name = "Ghosts++"
+author = "XertroV"
+category = "MLHook"
+version = "1.0.1"
+
+[script]
+dependencies = [ "MLHook", "NadeoServices", "VehicleState" ]
+optional_dependencies = [ "ChampionMedals" ]
+module = "Ghosts_PP"
+exports = [ "Export.as" ]
+shared_exports = [ "ExportShared.as" ]
